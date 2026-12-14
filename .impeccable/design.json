@@ -1,0 +1,121 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-14T14:45:00+07:00",
+  "title": "Design System: Klinik Medika Biru",
+  "extensions": {
+    "colorMeta": {
+      "chart-paper": { "role": "neutral", "displayName": "Chart Paper", "canonical": "#f4f6f2", "tonalRamp": ["#2b2d26", "#43463c", "#61655a", "#84887c", "#a9ac9f", "#cbcdc1", "#e6e8de", "#f4f6f2"] },
+      "slip-paper": { "role": "neutral", "displayName": "Slip Paper", "canonical": "#fbfcf9", "tonalRamp": ["#2b2d26", "#43463c", "#61655a", "#84887c", "#a9ac9f", "#cbcdc1", "#e6e8de", "#fbfcf9"] },
+      "pen-blue": { "role": "primary", "displayName": "Pen Blue", "canonical": "#17356f", "tonalRamp": ["#0b1730", "#122a58", "#17356f", "#2a4a8a", "#4a68a6", "#7390c4", "#a3b8dd", "#d4deef"] },
+      "pen-blue-deep": { "role": "primary", "displayName": "Pen Blue Deep", "canonical": "#122a58", "tonalRamp": ["#0b1730", "#122a58", "#17356f", "#2a4a8a", "#4a68a6", "#7390c4", "#a3b8dd", "#d4deef"] },
+      "ink-body": { "role": "neutral", "displayName": "Ink Body", "canonical": "#2c3e57", "tonalRamp": ["#141b26", "#1e2a3c", "#2c3e57", "#41556f", "#5f7391", "#8496b2", "#aebdd4", "#dde4ef"] },
+      "faded-pen": { "role": "neutral", "displayName": "Faded Pen", "canonical": "#54617a", "tonalRamp": ["#20252e", "#303947", "#414d5f", "#54617a", "#71809a", "#93a0b7", "#b7c1d3", "#dde2ec"] },
+      "form-rule": { "role": "neutral", "displayName": "Form Rule", "canonical": "#c3cede", "tonalRamp": ["#3c4149", "#585e69", "#767d8a", "#949ba9", "#b0b6c3", "#c3cede", "#d9dde7", "#eef0f5"] },
+      "stamp-red": { "role": "secondary", "displayName": "Stamp Red", "canonical": "#b3372c", "tonalRamp": ["#3d100b", "#611d15", "#8a2a1f", "#b3372c", "#c95a4e", "#dc857b", "#ecb3ab", "#f8dcd8"] }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display", "purpose": "The record title and section record headings. Bricolage Grotesque, self-hosted variable 400-800." },
+      "body": { "displayName": "Body", "purpose": "Lede and service descriptions. Atkinson Hyperlegible 400/70, self-hosted." },
+      "label": { "displayName": "Label / Mono", "purpose": "Every field label, stamp, count, quota, and chip number. IBM Plex Mono 400/70, self-hosted." }
+    },
+    "shadows": [
+      { "name": "sheet-offset", "value": "6px 6px 0 -2px rgba(23, 53, 111, .12)", "purpose": "Resting state of touchable paper objects (slot board, chart card) — a sheet lying on another." },
+      { "name": "slip-offset", "value": "8px 8px 0 -2px rgba(23, 53, 111, .12)", "purpose": "The booking slip only — the heaviest object on the page." },
+      { "name": "button-lip", "value": "0 3px 0 0 var(--ink-deep)", "purpose": "Ink buttons and CTAs; hover lifts 1px, press depresses 2px and removes the lip." }
+    ],
+    "motion": [
+      { "name": "curve-draw", "value": "stroke-dashoffset 1.8s cubic-bezier(.25,.8,.35,1)", "purpose": "The health curve draws itself once on first sight — the single authored motion event." },
+      { "name": "stamp-land", "value": "transform .35s cubic-bezier(.16, 1.4, .4, 1), opacity .2s", "purpose": "The TERJADWAL stamp lands once on booking submit, spring-settled from scale(2.4)." },
+      { "name": "press-down", "value": "transform .15s, box-shadow .15s", "purpose": "Pressable objects depress into the paper on :active — physical depth states, never color-only." }
+    ],
+    "breakpoints": [
+      { "name": "md", "value": "960px" },
+      { "name": "sm", "value": "640px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Slot Chip (signature)",
+      "kind": "chip",
+      "refersTo": "chip-slot",
+      "description": "Today's hour chip with remaining capacity; press pre-fills the booking form and scrolls to the slip.",
+      "html": "<button type=\"button\" class=\"ds-slot\" aria-pressed=\"false\">09.00<small>kuota 4</small></button>",
+      "css": ".ds-slot { font-family: var(--mono); font-size: .82rem; font-weight: 700; color: var(--ink); background: var(--paper); border: 1.5px solid var(--ink); border-radius: 4px; padding: 9px 6px 7px; cursor: pointer; text-align: center; box-shadow: 0 2px 0 0 var(--ink); transition: transform .12s, box-shadow .12s, background .12s; display: grid; gap: 2px; } .ds-slot small { font-weight: 400; font-size: .6875rem; letter-spacing: .04em; color: var(--muted); } .ds-slot:hover { background: #e9eefb; } .ds-slot:active { transform: translateY(2px); box-shadow: 0 0 0 0 var(--ink); } .ds-slot[aria-pressed=\"true\"] { background: var(--ink); color: var(--paper-bright); transform: translateY(2px); box-shadow: 0 0 0 0 var(--ink); } .ds-slot[aria-pressed=\"true\"] small { color: rgba(251, 252, 249, .8); } .ds-slot:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }"
+    },
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Inked mono CTA with a hard deep-blue lip; lifts on hover, depresses on press.",
+      "html": "<button type=\"button\" class=\"ds-btn-primary\">KIRIM PERMINTAAN BOOKING</button>",
+      "css": ".ds-btn-primary { font-family: var(--mono); font-weight: 700; font-size: .86rem; letter-spacing: .06em; background: var(--ink); color: var(--paper-bright); border: 0; border-radius: 4px; padding: 14px; cursor: pointer; box-shadow: 0 3px 0 0 var(--ink-deep); transition: transform .15s, box-shadow .15s; } .ds-btn-primary:hover { transform: translateY(-1px); box-shadow: 0 4px 0 0 var(--ink-deep); } .ds-btn-primary:active { transform: translateY(2px); box-shadow: 0 1px 0 0 var(--ink-deep); } .ds-btn-primary:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }"
+    },
+    {
+      "name": "Status Stamp",
+      "kind": "custom",
+      "refersTo": null,
+      "description": "Rotated red inked rectangle with pulsing dot — live status only (Buka Hari Ini).",
+      "html": "<span class=\"ds-stamp\"><span class=\"ds-stamp-dot\" aria-hidden=\"true\"></span>Buka Hari Ini · 07.00–21.00</span>",
+      "css": ".ds-stamp { display: inline-flex; align-items: center; gap: 8px; color: var(--red); border: 2px solid var(--red); border-radius: 3px; padding: 4px 12px; font-family: var(--mono); font-weight: 700; font-size: .74rem; letter-spacing: .14em; text-transform: uppercase; transform: rotate(-1.4deg); background: var(--red-soft); } .ds-stamp-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--red); position: relative; } .ds-stamp-dot::after { content: \"\"; position: absolute; inset: -3px; border-radius: 50%; border: 1px solid var(--red); animation: ds-pulse 2s ease-out infinite; } @keyframes ds-pulse { 0% { transform: scale(.6); opacity: 1; } 100% { transform: scale(2.1); opacity: 0; } } @media (prefers-reduced-motion: reduce) { .ds-stamp-dot::after { animation: none; } }"
+    },
+    {
+      "name": "Booking Slip (signature)",
+      "kind": "card",
+      "refersTo": "card-slip",
+      "description": "The booking form's paper slip — heaviest object on the page, carries the TERJADWAL stamp.",
+      "html": "<div class=\"ds-slip\"><span class=\"ds-slip-stamp\" aria-hidden=\"true\">Terjadwal</span></div>",
+      "css": ".ds-slip { position: relative; background: var(--paper-bright); border: 2px solid var(--ink); border-radius: 6px; padding: 30px 28px 28px; box-shadow: 8px 8px 0 -2px rgba(23, 53, 111, .12); } .ds-slip-stamp { position: absolute; right: 22px; top: 66px; color: var(--red); border: 3px solid var(--red); border-radius: 4px; padding: 8px 16px; font-family: var(--mono); font-weight: 700; font-size: .9rem; letter-spacing: .18em; text-transform: uppercase; transform: rotate(-8deg); background: rgba(251, 252, 249, .72); pointer-events: none; }"
+    },
+    {
+      "name": "Form Field",
+      "kind": "input",
+      "refersTo": null,
+      "description": "Mono label above a chart-paper field; focus brightens the paper and raises it with an offset shadow.",
+      "html": "<div class=\"ds-field\"><label for=\"ds-nama\">Nama lengkap</label><input type=\"text\" id=\"ds-nama\" placeholder=\"Nama kamu\"></div>",
+      "css": ".ds-field { display: grid; gap: 6px; } .ds-field label { font-family: var(--mono); font-size: .72rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--ink); } .ds-field input, .ds-field select { font-family: var(--body); font-size: .95rem; padding: 11px 12px; border: 1.5px solid var(--ink); border-radius: 4px; background: var(--paper); color: var(--ink-body); transition: border-color .15s, box-shadow .15s, background .15s; } .ds-field input::placeholder { color: var(--muted); opacity: 1; } .ds-field input:focus, .ds-field select:focus { outline: none; background: var(--paper-bright); border-color: var(--ink); box-shadow: 3px 3px 0 0 rgba(23, 53, 111, .18); } .ds-field input:focus-visible, .ds-field select:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }"
+    },
+    {
+      "name": "Sticky Header Nav",
+      "kind": "nav",
+      "refersTo": null,
+      "description": "Slip-paper header with 2px ink bottom rule; inked CTA; burger panel on mobile.",
+      "html": "<header class=\"ds-nav\"><a class=\"ds-nav-brand\" href=\"#atas\">Medika Biru</a><a class=\"ds-nav-cta\" href=\"#booking\">BUAT JANJI →</a></header>",
+      "css": ".ds-nav { position: sticky; top: 0; z-index: 40; display: flex; align-items: center; justify-content: space-between; height: 68px; padding: 0 24px; gap: 20px; background: var(--paper-bright); border-bottom: 2px solid var(--ink); } .ds-nav-brand { font-family: var(--disp); font-weight: 700; font-size: 1.12rem; letter-spacing: -.01em; color: var(--ink); text-decoration: none; } .ds-nav-cta { display: inline-flex; align-items: center; gap: 8px; text-decoration: none; background: var(--ink); color: var(--paper-bright); padding: 10px 20px; border-radius: 4px; font-family: var(--mono); font-weight: 700; font-size: .8rem; letter-spacing: .06em; box-shadow: 0 2px 0 0 var(--ink-deep); transition: transform .15s, box-shadow .15s; } .ds-nav-cta:hover { transform: translateY(-1px); box-shadow: 0 3px 0 0 var(--ink-deep); } .ds-nav-cta:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }"
+    },
+    {
+      "name": "Record Entry (service row)",
+      "kind": "custom",
+      "refersTo": null,
+      "description": "Service as a printed record entry — inked icon frame + text, rule-separated, never a card.",
+      "html": "<article class=\"ds-svc\"><span class=\"ds-svc-icon\" aria-hidden=\"true\">+</span><div><h3>Dokter Umum</h3><p>Pemeriksaan rutin, konsultasi, dan rawat jalan.</p></div></article>",
+      "css": ".ds-svc { display: grid; grid-template-columns: 52px 1fr; gap: 18px; padding: 26px 4px; border-top: 1px solid var(--rule); align-items: start; } .ds-svc-icon { width: 52px; height: 52px; border: 1.5px solid var(--ink); border-radius: 4px; display: grid; place-items: center; color: var(--ink); background: var(--paper); font-size: 1.4rem; } .ds-svc h3 { font-family: var(--disp); font-size: 1.25rem; margin-bottom: 6px; color: var(--ink); font-weight: 700; } .ds-svc p { font-size: .92rem; color: var(--ink-body); margin-bottom: 10px; max-width: 40ch; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Family Health Record (buku KIA / KMS chart paper)",
+    "overview": "The page is not a brochure about a clinic; it is a medical record the visitor completes. Everything is printed on continuous cool chart paper with a faint 5 mm grid, drawn in pen-blue ink like a clinician's handwriting, with mono labels printed like form fields. The page refuses the category's split-hero-plus-equal-card-grid template: sections are record entries threaded by one drawn health curve, and the first thing a visitor touches is the working slot board, not a headline.\n\nDensity is moderate — printed-form spaciousness inside sections (clamp 56–88px band padding), compact printed rows inside records (dashed rule separators, tabular data). Depth comes from banded paper layers and hard offset shadows, never soft blur. Motion is scarce and orchestrated: the health curve draws itself once on first sight, the red date stamp lands once on booking submit, chips depress when pressed. No scattered hover theater.\n\nAnti-reference: dark-gradient \"Cyclorama Dawn\" worlds were explicitly rejected for this product; this is a light, printed, warm-institutional paper world.",
+    "keyCharacteristics": [
+      "Chart-paper ground with faint 5 mm grid as the world's measurement surface (the grid IS content here, not decoration).",
+      "Pen-blue ink for all structure; stamp-red reserved exclusively for live status (Buka Hari Ini, TERJADWAL).",
+      "Three self-hosted fonts: Bricolage Grotesque display, Atkinson Hyperlegible body, IBM Plex Mono labels.",
+      "One monumental type moment per page: the record title is the only huge headline.",
+      "Working mechanism in first viewport: slot chips pre-fill the booking form."
+    ],
+    "rules": [
+      { "name": "The One Red Rule", "body": "Stamp red appears on exactly two objects: the open-today status and the booking confirmation. Its rarity is the meaning — red is a live vital sign, never a decoration.", "section": "colors" },
+      { "name": "The One Shout Rule", "body": "Bricolage at display scale is used exactly once (the record title). Section headings may echo the family at headline scale, but nothing else on the page competes in size with the title.", "section": "typography" },
+      { "name": "The Press-Down Rule", "body": "Anything pressable visibly depresses into the paper on :active — translate + shadow removal. Depth states are physical, never color-only.", "section": "elevation" }
+    ],
+    "dos": [
+      "Do keep the 5mm chart-paper grid on the body ground — it is the world's measurement surface and the anti-slop exception to grid backgrounds; don't tint or fade it per section.",
+      "Do reserve stamp red for live status only (open today, TERJADWAL). A third red usage breaks the world.",
+      "Do keep mono labels ≥ 11px and faded-pen text at ≥ 4.5:1 contrast on paper.",
+      "Do keep motion to the two authored events (curve draws once, stamp lands once) plus press states; respect prefers-reduced-motion (already global)."
+    ],
+    "donts": [
+      "Don't convert record entries back into equal card grids, add kicker eyebrows, or use emoji — icons are hand-drawn inline SVG in inked 4px frames.",
+      "Don't add soft/blurred shadows, glassmorphism, or dark gradient sections; depth is banded paper + hard offset only.",
+      "Don't introduce a second display font or a fourth font weight family; the trio (Bricolage / Atkinson / Plex Mono) is closed."
+    ]
+  }
+}
