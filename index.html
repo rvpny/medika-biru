@@ -5,75 +5,107 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Klinik Medika Biru — Kesehatan Keluarga di Jakarta</title>
   <meta name="description" content="Klinik Medika Biru: layanan kesehatan keluarga lengkap dengan dokter umum & gigi. Buka setiap hari 07.00–21.00 di Jakarta.">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700;9..40,800&display=swap" rel="stylesheet">
   <style>
+    @font-face {
+      font-family: "Bricolage Grotesque";
+      font-style: normal;
+      font-weight: 400;
+      font-display: swap;
+      src: url("assets/fonts/bricolage-grotesque-latin-ext.woff2") format("woff2");
+      unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+    }
+    @font-face {
+      font-family: "Bricolage Grotesque";
+      font-style: normal;
+      font-weight: 400;
+      font-display: swap;
+      src: url("assets/fonts/bricolage-grotesque-latin.woff2") format("woff2");
+      unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+    }
+    @font-face {
+      font-family: "Bricolage Grotesque";
+      font-style: normal;
+      font-weight: 700;
+      font-display: swap;
+      src: url("assets/fonts/bricolage-grotesque-latin-ext.woff2") format("woff2");
+      unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+    }
+    @font-face {
+      font-family: "Bricolage Grotesque";
+      font-style: normal;
+      font-weight: 700;
+      font-display: swap;
+      src: url("assets/fonts/bricolage-grotesque-latin.woff2") format("woff2");
+      unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+    }
     :root {
-      --blue: #2563eb;
-      --blue-dark: #1d4ed8;
-      --sky: #eff6ff;
-      --ink: #0f172a;
-      --muted: #64748b;
-      --white: #ffffff;
-      --line: #e2e8f0;
-      --mint: #10b981;
-      --soft: #f8fafc;
+      --void: #0a0a0b;
+      --cobalt: #1e3a8a;
+      --cobalt-light: #3b82f6;
+      --rose: #fda4af;
+      --day: #ffffff;
+      --ink: #0a0a0b;
+      --text-dim: rgba(255, 255, 255, .6);
+      --text-soft: rgba(255, 255, 255, .85);
+      --line: rgba(255, 255, 255, .15);
     }
     * { margin: 0; padding: 0; box-sizing: border-box; }
     html { scroll-behavior: smooth; }
     body {
-      font-family: "DM Sans", system-ui, sans-serif;
-      background: var(--white);
-      color: var(--ink);
+      font-family: "Bricolage Grotesque", system-ui, sans-serif;
+      background: var(--void);
+      color: var(--day);
       line-height: 1.6;
       overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
     }
-    h1, h2, h3, .bold { font-weight: 800; line-height: 1.15; letter-spacing: -.02em; }
-    .wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
-    section { scroll-margin-top: 100px; }
-    :focus-visible { outline: 2px solid var(--blue); outline-offset: 4px; border-radius: 6px; }
-    ::selection { background: var(--sky); color: var(--blue); }
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 0 28px; }
+    section { scroll-margin-top: 100px; position: relative; }
+    :focus-visible { outline: 2px solid var(--rose); outline-offset: 4px; border-radius: 8px; }
+    ::selection { background: var(--rose); color: var(--void); }
+    ::-webkit-scrollbar { width: 12px; }
+    ::-webkit-scrollbar-track { background: var(--void); }
+    ::-webkit-scrollbar-thumb { background: var(--cobalt); border-radius: 999px; }
+    ::-webkit-scrollbar-thumb:hover { background: var(--rose); }
 
-    /* Navbar: clean white, rounded pill CTA, grid-style links */
+    /* Header */
     header {
       position: sticky; top: 0; z-index: 40;
-      background: rgba(255, 255, 255, .94); backdrop-filter: blur(12px);
+      background: rgba(10, 10, 11, .92);
+      backdrop-filter: blur(16px);
       border-bottom: 1px solid var(--line);
     }
-    .nav { display: flex; align-items: center; justify-content: space-between; height: 76px; gap: 20px; }
+    .nav {
+      display: flex; align-items: center; justify-content: space-between;
+      height: 72px; gap: 20px;
+    }
     .brand {
-      display: inline-flex; align-items: center; gap: 11px;
-      text-decoration: none; color: var(--ink);
-      font-weight: 800; font-size: 1.2rem; letter-spacing: -.02em;
+      display: inline-flex; align-items: center; gap: 10px;
+      text-decoration: none; color: var(--day);
+      font-weight: 700; font-size: 1.15rem;
     }
-    .brand-mark {
-      width: 42px; height: 42px; border-radius: 12px;
-      background: linear-gradient(135deg, var(--blue), #3b82f6);
-      display: grid; place-items: center; color: #fff;
-      box-shadow: 0 8px 20px -6px rgba(37, 99, 235, .5);
-    }
-    .brand-mark svg { width: 22px; height: 22px; }
-    .nav-links { display: flex; gap: 6px; list-style: none; }
+    .brand svg { width: 28px; height: 28px; color: var(--rose); }
+    .nav-links { display: flex; gap: 24px; list-style: none; }
     .nav-links a {
-      display: inline-block; padding: 9px 16px;
-      color: var(--muted); text-decoration: none; font-weight: 600; font-size: .9rem;
-      border-radius: 10px; transition: background .2s, color .2s;
+      color: var(--text-dim); text-decoration: none; font-weight: 500; font-size: .9rem;
+      transition: color .2s;
     }
-    .nav-links a:hover { background: var(--sky); color: var(--blue); }
+    .nav-links a:hover { color: var(--day); }
     .nav-cta {
       display: inline-flex; align-items: center; gap: 8px;
-      background: var(--blue); color: #fff; text-decoration: none;
-      padding: 11px 22px; border-radius: 999px;
-      font-weight: 700; font-size: .9rem;
-      box-shadow: 0 10px 24px -8px rgba(37, 99, 235, .6);
+      background: var(--day); color: var(--cobalt); text-decoration: none;
+      padding: 10px 22px; border-radius: 999px;
+      font-weight: 700; font-size: .88rem;
       transition: transform .2s, box-shadow .2s;
     }
-    .nav-cta:hover { transform: translateY(-2px); box-shadow: 0 14px 30px -8px rgba(37, 99, 235, .7); }
+    .nav-cta:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 28px -8px rgba(255, 255, 255, .25);
+    }
     .burger {
       display: none; width: 42px; height: 42px;
-      border: 1px solid var(--line); background: var(--white); border-radius: 10px;
-      color: var(--ink); cursor: pointer; place-items: center;
+      border: 1px solid var(--line); background: transparent; border-radius: 10px;
+      color: var(--day); cursor: pointer; place-items: center;
     }
     .burger svg { width: 20px; height: 20px; }
     .burger .x { display: none; }
@@ -81,208 +113,301 @@
     .burger[aria-expanded="true"] .x { display: block; }
     .mobile-panel {
       display: none; border-top: 1px solid var(--line);
-      background: var(--white);
+      background: rgba(10, 10, 11, .98);
     }
     .mobile-panel a {
-      display: block; padding: 14px 24px; text-decoration: none; color: var(--ink);
-      font-weight: 600; border-bottom: 1px solid var(--line);
+      display: block; padding: 14px 28px; text-decoration: none; color: var(--day);
+      font-weight: 500; border-bottom: 1px solid var(--line);
     }
     .mobile-panel a:last-child { border: 0; }
     .mobile-panel.open { display: block; }
 
-    /* Hero: big split with doctor card */
-    .hero { padding: 64px 0 56px; display: grid; grid-template-columns: 1.1fr .9fr; gap: 40px; align-items: center; }
-    .badge {
-      display: inline-flex; align-items: center; gap: 8px;
-      background: var(--sky); color: var(--blue); border: 1px solid #bfdbfe;
-      padding: 8px 14px; border-radius: 999px;
-      font-size: .82rem; font-weight: 700; margin-bottom: 22px;
+    /* Hero: Cyclorama Dawn */
+    .hero {
+      min-height: 100vh;
+      background: linear-gradient(180deg, var(--void) 0%, var(--cobalt) 35%, var(--rose) 65%, var(--day) 100%);
+      position: relative;
+      display: flex; flex-direction: column; justify-content: center;
+      padding: 64px 0;
     }
-    .badge .pulse-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--blue); position: relative; }
-    .badge .pulse-dot::after {
-      content: ""; position: absolute; inset: -3px; border-radius: 50%;
-      border: 1px solid var(--blue); animation: pulse 2s ease-out infinite;
-    }
-    @keyframes pulse { 0% { transform: scale(.6); opacity: 1; } 100% { transform: scale(2); opacity: 0; } }
-    .hero h1 { font-size: clamp(2.4rem, 5vw, 3.8rem); margin-bottom: 18px; }
-    .hero h1 span { color: var(--blue); }
-    .hero p { color: var(--muted); max-width: 46ch; margin-bottom: 28px; font-size: 1.02rem; }
-    .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 24px; }
-    .btn-primary {
-      display: inline-flex; align-items: center; gap: 10px;
-      background: var(--blue); color: #fff; text-decoration: none;
-      padding: 14px 26px; border-radius: 12px; font-weight: 700; font-size: .95rem;
-      box-shadow: 0 14px 32px -10px rgba(37, 99, 235, .7);
-      transition: transform .2s, box-shadow .2s;
-    }
-    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 18px 40px -10px rgba(37, 99, 235, .8); }
-    .btn-secondary {
-      display: inline-flex; align-items: center; gap: 10px;
-      border: 2px solid var(--line); color: var(--ink); text-decoration: none;
-      padding: 13px 24px; border-radius: 12px; font-weight: 700; font-size: .95rem;
-      transition: border-color .2s, color .2s;
-    }
-    .btn-secondary:hover { border-color: var(--blue); color: var(--blue); }
-    .hero-trust { display: flex; gap: 24px; flex-wrap: wrap; }
-    .trust-item { display: flex; align-items: center; gap: 8px; font-size: .88rem; color: var(--muted); font-weight: 600; }
-    .trust-item svg { width: 18px; height: 18px; color: var(--mint); }
-
-    .hero-card {
-      background: linear-gradient(135deg, var(--blue) 0%, #3b82f6 100%);
-      border-radius: 28px; padding: 32px; color: #fff;
-      box-shadow: 0 30px 60px -20px rgba(37, 99, 235, .5);
-      position: relative; overflow: hidden;
-    }
-    .hero-card::before {
-      content: ""; position: absolute; top: -50px; right: -50px;
-      width: 200px; height: 200px; border-radius: 50%;
+    .horizon-band {
+      position: absolute; left: 0; right: 0; height: 1px;
       background: rgba(255, 255, 255, .12);
     }
-    .hero-card h3 { font-size: 1.3rem; margin-bottom: 16px; position: relative; }
-    .doctor-row {
-      display: flex; align-items: center; gap: 14px;
-      background: rgba(255, 255, 255, .15); border: 1px solid rgba(255, 255, 255, .25);
-      border-radius: 14px; padding: 14px; margin-bottom: 12px;
-      backdrop-filter: blur(10px);
+    .horizon-1 { top: 35%; }
+    .horizon-2 { top: 65%; }
+    .hero .content {
+      max-width: 1120px; margin: 0 auto; padding: 0 28px;
+      position: relative; z-index: 2; width: 100%;
     }
-    .doctor-avatar {
-      width: 48px; height: 48px; border-radius: 50%;
-      background: rgba(255, 255, 255, .25); border: 2px solid rgba(255, 255, 255, .3);
-      display: grid; place-items: center; font-size: 1.3rem; flex: none;
+    .cue-label {
+      font-size: .75rem; letter-spacing: .18em; text-transform: uppercase;
+      color: rgba(255, 255, 255, .75); font-weight: 600; margin-bottom: 16px;
     }
-    .doctor-row h4 { font-size: .95rem; font-weight: 700; }
-    .doctor-row p { font-size: .78rem; opacity: .85; }
-    .card-cta {
-      display: inline-flex; align-items: center; gap: 8px;
-      background: #fff; color: var(--blue); text-decoration: none;
-      padding: 11px 20px; border-radius: 999px; font-weight: 700; font-size: .85rem;
-      margin-top: 8px; position: relative;
+    .hero h1 {
+      font-size: clamp(2.8rem, 6.5vw, 5.5rem);
+      font-weight: 700; line-height: 1.05; letter-spacing: -.025em;
+      margin-bottom: 24px;
+      text-shadow: 0 4px 24px rgba(0, 0, 0, .4);
+    }
+    .hero h1 .dim { color: var(--text-dim); }
+    .hero h1 .bright { color: var(--day); }
+    .hero .tagline {
+      font-size: 1.15rem; color: var(--text-soft); max-width: 48ch;
+      margin-bottom: 36px; line-height: 1.65;
+    }
+    .cta-zone { display: flex; gap: 14px; flex-wrap: wrap; align-items: center; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 10px;
+      padding: 14px 28px; border-radius: 999px;
+      text-decoration: none; font-weight: 700; font-size: .95rem;
+      transition: transform .2s, box-shadow .2s;
+    }
+    .btn-primary {
+      background: var(--day); color: var(--cobalt);
+      box-shadow: 0 12px 32px -8px rgba(255, 255, 255, .35);
+    }
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 16px 44px -8px rgba(255, 255, 255, .3);
+    }
+    .btn-ghost {
+      border: 2px solid rgba(255, 255, 255, .3);
+      color: var(--day); background: rgba(255, 255, 255, .05);
+    }
+    .btn-ghost:hover {
+      background: rgba(255, 255, 255, .1);
+      border-color: rgba(255, 255, 255, .5);
+    }
+    .meta-strip {
+      display: flex; gap: 40px; flex-wrap: wrap;
+      margin-top: 48px; padding-top: 32px;
+      border-top: 1px solid rgba(255, 255, 255, .2);
+    }
+    .meta-item { display: flex; flex-direction: column; gap: 4px; }
+    .meta-item b {
+      font-size: 1.5rem; color: var(--day); font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+    .meta-item span {
+      font-size: .72rem; color: var(--text-dim);
+      text-transform: uppercase; letter-spacing: .1em; font-weight: 500;
     }
 
-    /* Services */
-    .section { padding: clamp(64px, 8vw, 96px) 0; }
-    .section-head { text-align: center; max-width: 600px; margin: 0 auto 48px; }
-    .section-head h2 { font-size: clamp(2rem, 4vw, 2.8rem); margin-bottom: 12px; }
-    .section-head p { color: var(--muted); }
-    .services { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; }
-    .service {
-      background: var(--white); border: 1px solid var(--line);
-      border-radius: 20px; padding: 28px 24px;
-      transition: transform .25s, box-shadow .25s, border-color .25s;
+    /* Services: dark zone */
+    .services {
+      background: var(--void);
+      padding: clamp(72px, 9vw, 112px) 0;
     }
-    .service:hover {
+    .section-head {
+      text-align: center; max-width: 600px; margin: 0 auto 56px;
+    }
+    .section-head h2 {
+      font-size: clamp(2.2rem, 4.5vw, 3.2rem);
+      font-weight: 700; line-height: 1.2; letter-spacing: -.02em;
+      margin-bottom: 16px;
+    }
+    .section-head p { color: var(--text-dim); font-size: 1.05rem; }
+    .service-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+    }
+    .service-card {
+      background: rgba(255, 255, 255, .03);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 32px 28px;
+      transition: transform .25s, border-color .25s, background .25s;
+    }
+    .service-card:hover {
       transform: translateY(-6px);
-      box-shadow: 0 24px 48px -20px rgba(37, 99, 235, .3);
-      border-color: #bfdbfe;
+      border-color: var(--cobalt-light);
+      background: rgba(30, 58, 138, .08);
     }
     .service-icon {
-      width: 56px; height: 56px; border-radius: 14px;
-      background: linear-gradient(135deg, var(--sky), #dbeafe);
-      display: grid; place-items: center; margin-bottom: 18px;
-      font-size: 1.6rem;
+      width: 48px; height: 48px; border-radius: 12px;
+      background: linear-gradient(135deg, var(--cobalt), var(--cobalt-light));
+      display: inline-grid; place-items: center;
+      color: var(--day); font-size: 1.4rem;
+      margin-bottom: 0; margin-right: 14px;
+      vertical-align: middle;
+      flex-shrink: 0;
     }
-    .service h3 { font-size: 1.15rem; margin-bottom: 8px; }
-    .service p { color: var(--muted); font-size: .9rem; margin-bottom: 16px; }
+    .service-card h3 {
+      font-size: 1.2rem; font-weight: 700;
+      display: inline; vertical-align: middle;
+    }
+    .service-card p {
+      color: var(--text-dim); font-size: .92rem; line-height: 1.65;
+      margin-top: 16px; margin-bottom: 16px;
+    }
     .service-link {
-      color: var(--blue); text-decoration: none; font-weight: 700; font-size: .88rem;
+      color: var(--rose); text-decoration: none; font-weight: 600; font-size: .88rem;
       display: inline-flex; align-items: center; gap: 6px;
     }
     .service-link:hover { text-decoration: underline; }
 
-    /* Doctors grid */
-    .doctors { background: var(--soft); }
-    .doc-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; }
-    .doc-card {
-      background: var(--white); border: 1px solid var(--line); border-radius: 18px;
-      padding: 24px; text-align: center;
-      transition: transform .25s, box-shadow .25s;
+    /* Doctors: transition zone (rose) */
+    .doctors {
+      background: linear-gradient(180deg, var(--void) 0%, #2a1520 50%, #9f3a4a 100%);
+      padding: clamp(72px, 9vw, 112px) 0;
     }
-    .doc-card:hover { transform: translateY(-5px); box-shadow: 0 20px 40px -18px rgba(15, 23, 42, .25); }
-    .doc-avatar {
-      width: 80px; height: 80px; border-radius: 50%; margin: 0 auto 16px;
-      background: linear-gradient(135deg, var(--sky), #dbeafe);
-      display: grid; place-items: center; font-size: 2.2rem;
-      border: 3px solid var(--white); box-shadow: 0 8px 20px -8px rgba(37, 99, 235, .4);
+    .doctors .section-head h2,
+    .doctors .section-head p { color: var(--day); }
+    .doctor-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 24px;
     }
-    .doc-card h3 { font-size: 1.05rem; margin-bottom: 4px; }
-    .doc-card .spes { color: var(--blue); font-size: .82rem; font-weight: 700; margin-bottom: 12px; }
-    .doc-card p { color: var(--muted); font-size: .82rem; }
+    .doctor-card {
+      background: rgba(10, 10, 11, .6);
+      border: 1px solid rgba(253, 164, 175, .3);
+      border-radius: 20px;
+      padding: 28px 24px;
+      text-align: center;
+      backdrop-filter: blur(12px);
+      transition: transform .25s, border-color .25s;
+    }
+    .doctor-card:hover {
+      transform: translateY(-6px);
+      border-color: var(--rose);
+    }
+    .doctor-avatar {
+      width: 80px; height: 80px; border-radius: 50%;
+      margin: 0 auto 16px;
+      background: linear-gradient(135deg, var(--cobalt), var(--cobalt-light));
+      display: grid; place-items: center;
+      font-size: 2rem;
+      border: 3px solid var(--rose);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, .3);
+    }
+    .doctor-card h3 {
+      font-size: 1.05rem; font-weight: 700; margin-bottom: 6px; color: var(--day);
+    }
+    .doctor-card .spes {
+      color: var(--rose); font-size: .82rem; font-weight: 600;
+      margin-bottom: 12px; text-transform: uppercase; letter-spacing: .05em;
+    }
+    .doctor-card p {
+      color: var(--text-dim); font-size: .82rem;
+    }
 
-    /* Stats strip */
-    .stats {
-      background: linear-gradient(135deg, var(--blue), #3b82f6);
-      color: #fff; border-radius: 28px;
-      padding: clamp(36px, 5vw, 56px);
-      display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px;
+    /* Booking form: day zone */
+    .booking {
+      background: linear-gradient(180deg, var(--rose) 0%, var(--day) 100%);
+      padding: clamp(72px, 9vw, 112px) 0;
     }
-    .stat-item { text-align: center; }
-    .stat-item b {
-      display: block; font-size: clamp(1.9rem, 4vw, 2.8rem); font-weight: 800;
-      margin-bottom: 6px; letter-spacing: -.02em;
+    .booking h2 {
+      color: var(--ink);
     }
-    .stat-item span { font-size: .88rem; opacity: .9; }
-
-    /* Booking form */
-    .booking { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: start; }
-    .booking h2 { font-size: clamp(2rem, 4vw, 2.8rem); margin-bottom: 12px; }
-    .booking > div > p { color: var(--muted); margin-bottom: 24px; max-width: 42ch; }
-    .booking-info { display: grid; gap: 14px; }
-    .booking-info div { display: grid; gap: 4px; }
-    .booking-info span:first-child { font-size: .78rem; color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: .05em; }
-    .booking-info span:last-child { font-weight: 600; }
+    .booking > div > p {
+      color: rgba(10, 10, 11, .7);
+    }
+    .booking-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 48px;
+      align-items: start;
+    }
+    .booking-info {
+      display: grid; gap: 16px;
+    }
+    .booking-info div {
+      display: grid; gap: 6px;
+    }
+    .booking-info span:first-child {
+      font-size: .72rem; color: rgba(10, 10, 11, .6);
+      font-weight: 600; text-transform: uppercase; letter-spacing: .08em;
+    }
+    .booking-info span:last-child {
+      font-weight: 600; color: var(--ink);
+    }
     .booking-form {
-      background: var(--soft); border: 1px solid var(--line); border-radius: 20px;
-      padding: 28px; display: grid; gap: 16px;
+      background: rgba(255, 255, 255, .8);
+      border: 1px solid rgba(10, 10, 11, .1);
+      border-radius: 24px;
+      padding: 32px;
+      backdrop-filter: blur(12px);
+      display: grid; gap: 18px;
     }
-    .field { display: grid; gap: 6px; }
-    .field label { font-size: .85rem; font-weight: 700; color: var(--ink); }
+    .field { display: grid; gap: 8px; }
+    .field label {
+      font-size: .82rem; font-weight: 700; color: var(--ink);
+    }
     .field input, .field select, .field textarea {
       font-family: inherit; font-size: .92rem; padding: 12px 14px;
-      border: 1px solid var(--line); border-radius: 10px;
-      background: var(--white); transition: border-color .2s, box-shadow .2s;
+      border: 1px solid rgba(10, 10, 11, .15);
+      border-radius: 12px;
+      background: var(--day);
+      color: var(--ink);
+      transition: border-color .2s, box-shadow .2s;
     }
     .field input:focus, .field select:focus, .field textarea:focus {
-      outline: none; border-color: var(--blue);
-      box-shadow: 0 0 0 3px rgba(37, 99, 235, .1);
+      outline: none; border-color: var(--cobalt);
+      box-shadow: 0 0 0 3px rgba(30, 58, 138, .1);
     }
-    .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .field-row {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 16px;
+    }
     .booking-form button {
       font-family: inherit; font-weight: 700; font-size: .95rem;
-      background: var(--blue); color: #fff; border: 0;
-      padding: 14px; border-radius: 12px; cursor: pointer;
+      background: var(--cobalt); color: var(--day);
+      border: 0; padding: 14px; border-radius: 12px;
+      cursor: pointer;
       transition: background .2s, transform .2s;
     }
-    .booking-form button:hover { background: var(--blue-dark); transform: translateY(-2px); }
+    .booking-form button:hover {
+      background: var(--cobalt-light);
+      transform: translateY(-2px);
+    }
 
     /* Footer */
-    footer { background: var(--ink); color: #cbd5e1; padding: 56px 0 24px; margin-top: 80px; }
-    .footer-grid { display: grid; grid-template-columns: 1.5fr 1fr 1fr 1.2fr; gap: 36px; margin-bottom: 40px; }
-    .footer-col h4 { color: #fff; font-size: 1rem; font-weight: 800; margin-bottom: 14px; }
-    .footer-col p, .footer-col a { color: #94a3b8; font-size: .88rem; text-decoration: none; display: block; margin-bottom: 8px; }
-    .footer-col a:hover { color: #fff; }
-    .footer-brand { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
-    .footer-brand .brand-mark { width: 36px; height: 36px; }
-    .footer-brand .brand-mark svg { width: 18px; height: 18px; }
-    .footer-brand div { color: #fff; font-weight: 800; font-size: 1.05rem; }
-    .footer-bottom {
-      border-top: 1px solid #1e293b; padding-top: 20px;
-      display: flex; justify-content: space-between; gap: 14px; flex-wrap: wrap;
-      font-size: .8rem; color: #64748b;
+    footer {
+      background: var(--void);
+      padding: 56px 0 24px;
+      border-top: 1px solid var(--line);
     }
-    .footer-bottom a { color: #64748b; text-decoration: none; }
-    .footer-bottom a:hover { color: #fff; }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr 1.3fr;
+      gap: 40px;
+      margin-bottom: 40px;
+    }
+    .footer-col h4 {
+      color: var(--day); font-size: 1rem; font-weight: 700;
+      margin-bottom: 16px;
+    }
+    .footer-col p, .footer-col a {
+      color: var(--text-dim); font-size: .88rem; text-decoration: none;
+      display: block; margin-bottom: 8px;
+    }
+    .footer-col a:hover { color: var(--day); }
+    .footer-brand {
+      display: flex; align-items: center; gap: 10px; margin-bottom: 12px;
+    }
+    .footer-brand svg { width: 24px; height: 24px; color: var(--rose); }
+    .footer-brand div {
+      color: var(--day); font-weight: 700; font-size: 1.1rem;
+    }
+    .footer-bottom {
+      border-top: 1px solid var(--line);
+      padding-top: 20px;
+      display: flex; justify-content: space-between; gap: 14px; flex-wrap: wrap;
+      font-size: .8rem; color: var(--text-dim);
+    }
+    .footer-bottom a { color: var(--text-dim); text-decoration: none; }
+    .footer-bottom a:hover { color: var(--day); }
 
     @media (max-width: 900px) {
-      .hero { grid-template-columns: 1fr; padding: 48px 0; }
-      .booking { grid-template-columns: 1fr; }
-      .stats { grid-template-columns: 1fr 1fr; }
+      .booking-grid { grid-template-columns: 1fr; }
       .footer-grid { grid-template-columns: 1fr 1fr; }
     }
     @media (max-width: 640px) {
       .nav-links, .nav-cta { display: none; }
       .burger { display: grid; }
-      .stats { grid-template-columns: 1fr; }
       .footer-grid { grid-template-columns: 1fr; }
+      .meta-strip { gap: 24px; }
     }
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
@@ -295,9 +420,9 @@
 <header>
   <div class="wrap nav">
     <a class="brand" href="#atas">
-      <span class="brand-mark">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M12 8v8M8 12h8"/></svg>
-      </span>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true">
+        <path d="M12 8v8M8 12h8"/>
+      </svg>
       Medika Biru
     </a>
     <ul class="nav-links">
@@ -305,10 +430,7 @@
       <li><a href="#dokter">Dokter</a></li>
       <li><a href="#booking">Booking</a></li>
     </ul>
-    <a class="nav-cta" href="#booking">
-      Buat Janji
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-    </a>
+    <a class="nav-cta" href="#booking">Buat Janji</a>
     <button class="burger" type="button" aria-expanded="false" aria-controls="mobile-panel" aria-label="Buka menu">
       <svg class="bars" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
       <svg class="x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
@@ -322,131 +444,102 @@
 </header>
 
 <main id="atas">
-  <section class="wrap hero">
-    <div>
-      <span class="badge">
-        <span class="pulse-dot" aria-hidden="true"></span>
-        Buka Hari Ini · 07.00–21.00
-      </span>
-      <h1>Kesehatan keluarga, <span>dekat dan terpercaya.</span></h1>
-      <p>Klinik umum dengan dokter berpengalaman, layanan lengkap dari pemeriksaan rutin sampai gigi. Tanpa antre lama, booking online.</p>
-      <div class="hero-actions">
-        <a class="btn-primary" href="#booking">
-          Buat Janji Sekarang
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-        </a>
-        <a class="btn-secondary" href="#layanan">Lihat Layanan</a>
+  <section class="hero">
+    <div class="horizon-band horizon-1"></div>
+    <div class="horizon-band horizon-2"></div>
+    <div class="content">
+      <div class="cue-label" style="font-size: .8rem;">Medika Biru · Klinik Keluarga</div>
+      <h1>
+        <span class="dim">Dari gelap,</span><br>
+        <span class="bright">ke terang.</span>
+      </h1>
+      <p class="tagline">Perjalanan kesehatanmu dimulai di sini. Klinik keluarga dengan dokter berpengalaman, buka setiap hari 07.00–21.00. Tanpa antre, booking online.</p>
+      <div class="cta-zone">
+        <a href="#booking" class="btn btn-primary">Buat Janji Sekarang</a>
+        <a href="#layanan" class="btn btn-ghost">Lihat Layanan</a>
       </div>
-      <div class="hero-trust">
-        <span class="trust-item">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
-          BPJS & Umum
-        </span>
-        <span class="trust-item">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
-          Booking Online
-        </span>
-        <span class="trust-item">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
-          12+ Dokter
-        </span>
+      <div class="meta-strip">
+        <div class="meta-item"><b>07.00–21.00</b><span>Buka Setiap Hari</span></div>
+        <div class="meta-item"><b>12+</b><span>Dokter Berlisensi</span></div>
+        <div class="meta-item"><b>15rb+</b><span>Pasien Puas</span></div>
       </div>
-    </div>
-    <div class="hero-card">
-      <h3>Dokter Tersedia Hari Ini</h3>
-      <div class="doctor-row">
-        <span class="doctor-avatar" aria-hidden="true">👨‍⚕️</span>
-        <div>
-          <h4>dr. Andika Pratama</h4>
-          <p>Dokter Umum · Available 14.00–21.00</p>
-        </div>
-      </div>
-      <div class="doctor-row">
-        <span class="doctor-avatar" aria-hidden="true">👩‍⚕️</span>
-        <div>
-          <h4>drg. Sarah Wijaya</h4>
-          <p>Dokter Gigi · Available 09.00–16.00</p>
-        </div>
-      </div>
-      <a class="card-cta" href="#booking">
-        Pilih Dokter
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-      </a>
     </div>
   </section>
 
-  <section id="layanan" class="wrap section">
-    <div class="section-head">
-      <h2>Layanan kami</h2>
-      <p>Dari pemeriksaan kesehatan umum sampai perawatan gigi, semua ada di satu tempat.</p>
-    </div>
-    <div class="services">
-      <article class="service">
-        <div class="service-icon">🩺</div>
-        <h3>Dokter Umum</h3>
-        <p>Pemeriksaan rutin, konsultasi, surat keterangan sakit, dan rawat jalan.</p>
-        <a class="service-link" href="#booking">Booking →</a>
-      </article>
-      <article class="service">
-        <div class="service-icon">🦷</div>
-        <h3>Dokter Gigi</h3>
-        <p>Scaling, tambal, cabut, perawatan saluran akar, dan pemutihan gigi.</p>
-        <a class="service-link" href="#booking">Booking →</a>
-      </article>
-      <article class="service">
-        <div class="service-icon">💉</div>
-        <h3>Vaksinasi</h3>
-        <p>Vaksin influenza, anak-imunisasi, dan vaksin travel untuk dewasa.</p>
-        <a class="service-link" href="#booking">Booking →</a>
-      </article>
-      <article class="service">
-        <div class="service-icon">🧪</div>
-        <h3>Laboratorium</h3>
-        <p>Darah lengkap, gula, kolesterol, urinesis, tes kehamilan, dan lainnya.</p>
-        <a class="service-link" href="#booking">Booking →</a>
-      </article>
-      <article class="service">
-        <div class="service-icon">👶</div>
-        <h3>Kesehatan Anak</h3>
-        <p>Imunisasi, tumbuh kembang, konsultasi menyusui, dan pemeriksaan bayi.</p>
-        <a class="service-link" href="#booking">Booking →</a>
-      </article>
-      <article class="service">
-        <div class="service-icon">📋</div>
-        <h3>Medical Check-Up</h3>
-        <p>Paket cek kesehatan lengkap untuk karyawan atau individu. Hasil dalam 2 hari.</p>
-        <a class="service-link" href="#booking">Booking →</a>
-      </article>
+  <section id="layanan" class="services">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Layanan kami</h2>
+        <p>Dari pemeriksaan kesehatan umum sampai perawatan gigi, semua ada di satu tempat.</p>
+      </div>
+      <div class="service-grid">
+        <article class="service-card">
+          <div class="service-icon">🩺</div>
+          <h3>Dokter Umum</h3>
+          <p>Pemeriksaan rutin, konsultasi, surat keterangan sakit, dan rawat jalan.</p>
+          <a class="service-link" href="#booking">Booking →</a>
+        </article>
+        <article class="service-card">
+          <div class="service-icon">🦷</div>
+          <h3>Dokter Gigi</h3>
+          <p>Scaling, tambal, cabut, perawatan saluran akar, dan pemutihan gigi.</p>
+          <a class="service-link" href="#booking">Booking →</a>
+        </article>
+        <article class="service-card">
+          <div class="service-icon">💉</div>
+          <h3>Vaksinasi</h3>
+          <p>Vaksin influenza, anak-imunisasi, dan vaksin travel untuk dewasa.</p>
+          <a class="service-link" href="#booking">Booking →</a>
+        </article>
+        <article class="service-card">
+          <div class="service-icon">🧪</div>
+          <h3>Laboratorium</h3>
+          <p>Darah lengkap, gula, kolesterol, urinesis, tes kehamilan, dan lainnya.</p>
+          <a class="service-link" href="#booking">Booking →</a>
+        </article>
+        <article class="service-card">
+          <div class="service-icon">👶</div>
+          <h3>Kesehatan Anak</h3>
+          <p>Imunisasi, tumbuh kembang, konsultasi menyusui, dan pemeriksaan bayi.</p>
+          <a class="service-link" href="#booking">Booking →</a>
+        </article>
+        <article class="service-card">
+          <div class="service-icon">📋</div>
+          <h3>Medical Check-Up</h3>
+          <p>Paket cek kesehatan lengkap untuk karyawan atau individu. Hasil dalam 2 hari.</p>
+          <a class="service-link" href="#booking">Booking →</a>
+        </article>
+      </div>
     </div>
   </section>
 
   <section id="dokter" class="doctors">
-    <div class="wrap section">
+    <div class="wrap">
       <div class="section-head">
         <h2>Dokter kami</h2>
         <p>Tim profesional berpengalaman dan berlisensi.</p>
       </div>
-      <div class="doc-grid">
-        <article class="doc-card">
-          <div class="doc-avatar">👨‍⚕️</div>
+      <div class="doctor-grid">
+        <article class="doctor-card">
+          <div class="doctor-avatar">👨‍⚕️</div>
           <h3>dr. Andika Pratama</h3>
           <div class="spes">Dokter Umum</div>
           <p>10 tahun pengalaman, Sp.PD</p>
         </article>
-        <article class="doc-card">
-          <div class="doc-avatar">👩‍⚕️</div>
+        <article class="doctor-card">
+          <div class="doctor-avatar">👩‍⚕️</div>
           <h3>drg. Sarah Wijaya</h3>
           <div class="spes">Dokter Gigi</div>
           <p>Spesialis ortodonti, 8 tahun</p>
         </article>
-        <article class="doc-card">
-          <div class="doc-avatar">👨‍⚕️</div>
+        <article class="doctor-card">
+          <div class="doctor-avatar">👨‍⚕️</div>
           <h3>dr. Rina Kusuma</h3>
           <div class="spes">Anak</div>
           <p>Sp.A, ahli tumbuh kembang</p>
         </article>
-        <article class="doc-card">
-          <div class="doc-avatar">👩‍⚕️</div>
+        <article class="doctor-card">
+          <div class="doctor-avatar">👩‍⚕️</div>
           <h3>dr. Budi Santoso</h3>
           <div class="spes">Dewasa</div>
           <p>Sp.PD, penyakit dalam</p>
@@ -455,68 +548,61 @@
     </div>
   </section>
 
-  <section class="wrap section" style="padding-top: 0;">
-    <div class="stats">
-      <div class="stat-item"><b>12+</b><span>Dokter Berlisensi</span></div>
-      <div class="stat-item"><b>15rb+</b><span>Pasien Puas</span></div>
-      <div class="stat-item"><b>8</b><span>Tahun Melayani</span></div>
-      <div class="stat-item"><b>4.8★</b><span>Rating Pasien</span></div>
-    </div>
-  </section>
-
-  <section id="booking" class="wrap section">
-    <div class="booking">
-      <div>
-        <h2>Buat janji temu</h2>
-        <p>Booking online, tidak perlu antre. Pilih dokter, tanggal, dan jam yang tersedia.</p>
-        <div class="booking-info">
-          <div><span>Alamat</span><span>Jl. Sudirman No. 88, Jakarta Pusat 10220</span></div>
-          <div><span>Telepon</span><span>(+62) 21-5555-7777</span></div>
-          <div><span>WhatsApp</span><span>(+62) 812-3456-7890</span></div>
-          <div><span>Jam Buka</span><span>Setiap Hari · 07.00–21.00</span></div>
+  <section id="booking" class="booking">
+    <div class="wrap">
+      <div class="booking-grid">
+        <div>
+          <h2>Buat janji temu</h2>
+          <p>Booking online, tidak perlu antre. Pilih dokter, tanggal, dan jam yang tersedia.</p>
+          <div class="booking-info">
+            <div><span>Alamat</span><span>Jl. Sudirman No. 88, Jakarta Pusat 10220</span></div>
+            <div><span>Telepon</span><span>(+62) 21-5555-7777</span></div>
+            <div><span>WhatsApp</span><span>(+62) 812-3456-7890</span></div>
+            <div><span>Jam Buka</span><span>Setiap Hari · 07.00–21.00</span></div>
+          </div>
         </div>
-      </div>
-      <form class="booking-form" onsubmit="event.preventDefault(); alert('Terima kasih! Kami akan konfirmasi via WhatsApp.');">
-        <div class="field">
-          <label for="nama">Nama Lengkap</label>
-          <input type="text" id="nama" name="nama" placeholder="Nama kamu" required>
-        </div>
-        <div class="field-row">
+        <form class="booking-form" onsubmit="event.preventDefault(); alert('Terima kasih! Kami akan konfirmasi via WhatsApp.');">
           <div class="field">
-            <label for="tanggal">Tanggal</label>
-            <input type="date" id="tanggal" name="tanggal" required>
+            <label for="nama">Nama Lengkap</label>
+            <input type="text" id="nama" name="nama" placeholder="Nama kamu" required>
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label for="tanggal">Tanggal</label>
+              <input type="date" id="tanggal" name="tanggal" required>
+            </div>
+            <div class="field">
+              <label for="jam">Jam</label>
+              <select id="jam" name="jam" required>
+                <option value="">Pilih jam</option>
+                <option>07.00–08.00</option><option>08.00–09.00</option>
+                <option>09.00–10.00</option><option>10.00–11.00</option>
+                <option>11.00–12.00</option><option>14.00–15.00</option>
+                <option>15.00–16.00</option><option>16.00–17.00</option>
+                <option>19.00–20.00</option><option>20.00–21.00</option>
+              </select>
+            </div>
           </div>
           <div class="field">
-            <label for="jam">Jam</label>
-            <select id="jam" name="jam" required>
-              <option value="">Pilih jam</option>
-              <option>07.00–08.00</option><option>08.00–09.00</option>
-              <option>09.00–10.00</option><option>10.00–11.00</option>
-              <option>11.00–12.00</option><option>14.00–15.00</option>
-              <option>15.00–16.00</option><option>16.00–17.00</option>
-              <option>19.00–20.00</option><option>20.00–21.00</option>
+            <label for="dokter">Dokter / Layanan</label>
+            <select id="dokter" name="dokter" required>
+              <option value="">Pilih dokter atau layanan</option>
+              <option>dr. Andika Pratama — Umum</option>
+              <option>drg. Sarah Wijaya — Gigi</option>
+              <option>dr. Rina Kusuma — Anak</option>
+              <option>dr. Budi Santoso — Penyakit Dalam</option>
+              <option>Vaksinasi</option>
+              <option>Laboratorium</option>
+              <option>Medical Check-Up</option>
             </select>
           </div>
-        </div>
-        <div class="field">
-          <label for="dokter">Dokter / Layanan</label>
-          <select id="dokter" name="dokter" required>
-            <option value="">Pilih dokter atau layanan</option>
-            <option>dr. Andika Pratama — Umum</option>
-            <option>drg. Sarah Wijaya — Gigi</option>
-            <option>dr. Rina Kusuma — Anak</option>
-            <option>dr. Budi Santoso — Penyakit Dalam</option>
-            <option>Vaksinasi</option>
-            <option>Laboratorium</option>
-            <option>Medical Check-Up</option>
-          </select>
-        </div>
-        <div class="field">
-          <label for="telepon">Telepon / WhatsApp</label>
-          <input type="tel" id="telepon" name="telepon" placeholder="+62..." required>
-        </div>
-        <button type="submit">Kirim Permintaan Booking</button>
-      </form>
+          <div class="field">
+            <label for="telepon">Telepon / WhatsApp</label>
+            <input type="tel" id="telepon" name="telepon" placeholder="+62..." required>
+          </div>
+          <button type="submit">Kirim Permintaan Booking</button>
+        </form>
+      </div>
     </div>
   </section>
 
@@ -525,9 +611,9 @@
       <div class="footer-grid">
         <div class="footer-col">
           <div class="footer-brand">
-            <span class="brand-mark">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M12 8v8M8 12h8"/></svg>
-            </span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true">
+              <path d="M12 8v8M8 12h8"/>
+            </svg>
             <div>Medika Biru</div>
           </div>
           <p>Kesehatan keluarga dekat dan terpercaya. Melayani dengan hati sejak 2018.</p>

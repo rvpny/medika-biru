@@ -1,0 +1,131 @@
+{
+  "title": "Pilih dunia visual: Medika Biru",
+  "question": "Roll menetapkan Cyclorama Dawn. Keep, take alternate, atau re-roll.",
+  "options": [
+    {
+      "id": "assigned",
+      "kind": "assigned",
+      "label": "Cyclorama Dawn",
+      "kicker": "THE ROLL",
+      "lineage": "theater cyclorama transitions",
+      "thesis": "Perjalanan dari kegelapan ke terang — health journey yang tangible.",
+      "palette": [
+        "#0a0a0b",
+        "#1e3a8a",
+        "#fda4af",
+        "#ffffff"
+      ],
+      "materials": [
+        "horizon bands",
+        "gradient transitions",
+        "stencil caps"
+      ],
+      "viewport": "Hero dengan horizontal band dari midnight blue ke rose ke white, booking form sebagai bright zone.",
+      "risk": "Gradient bisa terlihat flat tanpa texture layer; butuh motion untuk reveal journey.",
+      "raised": [
+        {
+          "from": "risograph-web-system",
+          "raise": "Satu dunia visual penuh, bukan aksen di template netral — commitment material total."
+        }
+      ],
+      "comp": ".impeccable/mocks/decision/assigned.webp"
+    },
+    {
+      "id": "model-pick",
+      "kind": "pick",
+      "label": "Puskesmas Posyandu Board",
+      "kicker": "IMPECCABLE'S PICK",
+      "lineage": "Indonesian public health boards",
+      "thesis": "Papan tulis puskesmas: jadwal, stempel, kartu antrean — familiar dan trusted.",
+      "palette": [
+        "#f5f5f4",
+        "#1c1917",
+        "#dc2626",
+        "#166534"
+      ],
+      "materials": [
+        "chalk board",
+        "rubber stamps",
+        "queue tickets"
+      ],
+      "viewport": "Hero sebagai papan tulis kapur dengan jadwal praktik dokter, booking form seperti mengisi kartu antrean.",
+      "risk": "Terlalu lokal/government-looking, bisa kurang premium untuk private clinic.",
+      "comp": ".impeccable/mocks/decision/model-pick.webp"
+    },
+    {
+      "id": "challenger-nixie",
+      "kind": "challenger",
+      "catalogId": "signals-instruments-nixie-laboratory-counter",
+      "label": "Nixie Counter",
+      "verdict": "declined",
+      "lineage": "vacuum tube displays",
+      "thesis": "Angka nixie sebagai visible plasma — state change sebagai physical event.",
+      "palette": [
+        "#1a1614",
+        "#ff6b1a",
+        "#4a4540",
+        "#8a857f"
+      ],
+      "materials": [
+        "glass envelopes",
+        "neon glow",
+        "steel chassis"
+      ],
+      "case": "Declined: family clinic audience tidak identify dengan nixie tubes.",
+      "kept": "State change sebagai physical event yang visible.",
+      "hero": "https://impeccable.style/worlds/cards/signals-instruments-nixie-laboratory-counter.webp"
+    },
+    {
+      "id": "challenger-riso",
+      "kind": "challenger",
+      "catalogId": "risograph-web-system",
+      "label": "Risograph",
+      "verdict": "declined",
+      "lineage": "risograph print culture",
+      "thesis": "Spot ink misregistration — commitment material total.",
+      "palette": [
+        "#f5f0e8",
+        "#ff48b0",
+        "#4169e1",
+        "#ffd700"
+      ],
+      "materials": [
+        "toothy paper",
+        "halftone",
+        "misregister"
+      ],
+      "case": "Declined: clinic bukan poster culture; tapi discipline-nya kuat.",
+      "kept": "Komitmen penuh pada satu dunia visual.",
+      "hero": "https://impeccable.style/worlds/cards/risograph-web-system.webp"
+    }
+  ],
+  "reroll": {
+    "registers": [
+      "safer",
+      "bolder"
+    ]
+  },
+  "buildPath": {
+    "value": "comp",
+    "toggle": true
+  },
+  "canon": true,
+  "canonCard": {
+    "kind": "canon",
+    "label": "Kategori standard",
+    "thesis": "Clean clinic landing page dengan foto stok dan form sederhana.",
+    "palette": [
+      "#ffffff",
+      "#111827",
+      "#2563eb"
+    ],
+    "materials": [
+      "clean grid",
+      "stock photography"
+    ],
+    "viewport": "Split hero: copy + booking form, grid cards di bawah.",
+    "risk": "Indistinguishable dari kompetisi.",
+    "comp": ".impeccable/mocks/decision/canon.webp"
+  },
+  "steer": true
+}
